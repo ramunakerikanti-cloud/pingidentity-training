@@ -1300,37 +1300,37 @@ troubleshooting approach.
 
 ## Software and infrastructure
 
-  -----------------------------------------------------------------------
-  Component                           Recommended lab setup
-  ----------------------------------- -----------------------------------
-  PingFederate                        One development instance
+  ---------------------------------------------------------------------
+  Component                          Recommended lab setup
+  ---------------------------------- ----------------------------------
+  PingFederate                       One development instance
 
-  PingDirectory                       One instance initially; two for
-                                      replication labs
+  PingDirectory                      One instance initially; two for
+                                     replication labs
 
-  PingAccess                          Admin and engine/runtime components
-                                      as required by the selected
-                                      deployment
+  PingAccess                         Admin and engine/runtime
+                                     components as required by the
+                                     selected deployment
 
-  PingOne                             Authorized training tenant with
-                                      relevant service entitlements
+  PingOne                            Authorized training tenant with
+                                     relevant service entitlements
 
-  External IdP                        Keycloak or Microsoft Entra ID test
-                                      tenant
+  External IdP                       Keycloak or Microsoft Entra ID
+                                     test tenant
 
-  MFA                                 PingID or PingOne MFA entitlement
-                                      and test users
+  MFA                                PingID or PingOne MFA entitlement
+                                     and test users
 
-  Client application                  Sample Customer Portal
+  Client application                 Sample Customer Portal
 
-  Backend API                         Sample REST API
+  Backend API                        Sample REST API
 
-  OS                                  Supported Linux distribution
+  OS                                 Supported Linux distribution
 
-  Testing tools                       Browser, Postman, curl, LDAP
-                                      utilities and SAML tracing
-                                      extension
-  -----------------------------------------------------------------------
+  Testing tools                      Browser, Postman, curl, LDAP
+                                     utilities and SAML tracing
+                                     extension
+  ---------------------------------------------------------------------
 
 ## Important lab preparation notes
 
@@ -1387,3 +1387,602 @@ directory-backed authentication, introduce external IdP and MFA, then
 add provisioning and PingAccess protection. This helps learners
 understand how the products work together rather than learning each
 product in isolation.
+
+------------------------------------------------------------------------
+
+# Expanded Instructor Guide and Daily Validation Criteria
+
+This section adds measurable learning objectives, practical validation
+checkpoints, troubleshooting exercises and learner deliverables. Use it
+with the day-by-day syllabus above.
+
+## 1. Course prerequisites
+
+Learners should ideally have:
+
+-   Basic networking knowledge: DNS, TCP/IP, ports, HTTP and HTTPS.
+-   Familiarity with Linux command-line operations and service
+    management.
+-   Basic understanding of web applications, REST APIs and JSON.
+-   Basic knowledge of authentication, authorization and TLS
+    certificates.
+-   Familiarity with browser developer tools and an API client such as
+    Postman or `curl`.
+
+Prior IAM product experience is helpful but not mandatory. Explain
+unfamiliar protocol concepts before asking learners to configure them.
+
+## 2. Standard lab workflow
+
+Use the same workflow for each practical session:
+
+1.  **Understand:** Review the business requirement and identify the
+    actors, trust boundaries and protocol.
+2.  **Design:** Draw the request flow and list the required endpoints,
+    attributes, certificates and credentials.
+3.  **Configure:** Implement the configuration in the lab environment.
+4.  **Validate:** Test both the expected success path and at least one
+    negative path.
+5.  **Troubleshoot:** Inspect browser redirects, product logs, HTTP
+    responses and token/assertion contents.
+6.  **Document:** Record the configuration, test evidence, dependencies
+    and rollback steps.
+
+Never use production credentials or real customer data in training
+exercises.
+
+## 3. Daily objectives and acceptance checkpoints
+
+### Day 1 -- Product and PingFederate introduction
+
+**Learner should be able to:** - Distinguish identity, authentication,
+authorization, federation and provisioning. - Explain the purpose of
+PingFederate, PingDirectory, PingAccess and PingOne. - Identify when
+SAML, OAuth 2.0 and OIDC are used.
+
+**Knowledge check:** Given a browser SSO, API access and user
+provisioning scenario, select the appropriate protocol and product
+responsibilities.
+
+**Evidence to collect:** Product comparison notes and a one-page
+high-level IAM diagram.
+
+### Day 2 -- Architecture and deployments
+
+**Learner should be able to:** - Identify administrative and runtime
+responsibilities. - Explain the role of DNS, load balancers, TLS,
+firewalls and certificates. - Distinguish a single-node lab from a
+resilient production topology.
+
+**Validation checkpoint:** The learner can trace a browser request to
+the relevant PingFederate endpoint and identify the network
+dependencies.
+
+**Evidence to collect:** Logical architecture, deployment diagram,
+port/dependency matrix and deployment checklist.
+
+### Day 3 -- PingFederate components
+
+**Learner should be able to:** - Explain the relationship between
+connections, adapters, contracts, data stores and token services. -
+Identify where authentication, attribute retrieval and token issuance
+are configured. - Locate relevant logs and configuration areas.
+
+**Troubleshooting drill:** Given a failed connection, identify whether
+the issue belongs to the connection, adapter, data store, certificate or
+token configuration.
+
+**Evidence to collect:** Component map with a short explanation of each
+component.
+
+### Day 4 -- Basic SAML and OAuth onboarding
+
+**Learner should be able to:** - Collect application onboarding
+information. - Explain the basic SAML browser SSO flow. - Explain the
+OAuth client, authorization server and resource server roles.
+
+**Validation checkpoint:** The learner can identify the Entity ID, ACS
+URL, redirect URI, client ID and required scopes in a sample onboarding
+request.
+
+**Evidence to collect:** Application onboarding worksheet and basic test
+results.
+
+### Day 5 -- Data stores and policy contracts
+
+**Learner should be able to:** - Configure and test a directory data
+store. - Explain bind DN, base DN, search filter and search scope. -
+Explain how adapter attributes are mapped into a policy contract.
+
+**Troubleshooting drill:** Diagnose an LDAP bind failure, an incorrect
+search base and a missing contract attribute.
+
+**Evidence to collect:** Sanitized data-store configuration, LDAP test
+output and contract mapping table.
+
+### Day 6 -- Authentication policy design
+
+**Learner should be able to:** - Translate business rules into policy
+branches. - Explain policy selectors, success/failure paths and contract
+fulfilment. - Design a step-up authentication path without confusing
+authentication with application authorization.
+
+**Validation checkpoint:** Test at least one successful path, one
+denied/failed path and one conditional branch.
+
+**Evidence to collect:** Policy tree diagram, decision table and test
+cases.
+
+### Day 7 -- SAML deep dive
+
+**Learner should be able to:** - Explain the AuthnRequest and SAML
+Response exchange. - Validate issuer, audience, recipient, destination,
+ACS URL and time conditions. - Explain signing versus encryption and the
+role of certificates.
+
+**Troubleshooting drill:** Diagnose an invalid signature, audience
+mismatch, expired assertion and incorrect ACS URL.
+
+**Evidence to collect:** Redacted SAML trace, connection settings
+checklist and troubleshooting notes. Never include private keys or
+sensitive assertion data.
+
+### Day 8 -- OAuth 2.0 and OIDC deep dive
+
+**Learner should be able to:** - Select an appropriate grant for a
+browser-based or machine-to-machine client. - Explain the difference
+between access tokens and ID tokens. - Validate issuer, audience,
+signature, expiry and scopes.
+
+**Validation checkpoint:** Demonstrate Authorization Code with PKCE and
+Client Credentials where supported by the configured PingFederate
+release.
+
+**Troubleshooting drill:** Diagnose invalid redirect URI, invalid client
+authentication, unsupported grant, invalid scope and token validation
+errors.
+
+**Evidence to collect:** Redacted token claims, discovery/JWKS test
+results and OAuth flow sequence diagram. Do not publish live tokens.
+
+### Day 9 -- External identity provider integration
+
+**Learner should be able to:** - Explain federation trust and the
+difference between an upstream IdP and a downstream application. -
+Configure a SAML or OIDC connection to the selected external provider. -
+Map the external subject and claims to the local identity contract.
+
+**Validation checkpoint:** Complete an external login and verify the
+resulting identity and mapped attributes.
+
+**Troubleshooting drill:** Diagnose metadata, issuer, redirect URI,
+certificate and claim-mapping mismatches.
+
+**Evidence to collect:** Trust configuration diagram, attribute mapping
+table and redacted login trace.
+
+### Day 10 -- Customer authentication
+
+**Learner should be able to:** - Distinguish workforce IAM from CIAM. -
+Model customer registration, login, recovery and account lifecycle
+journeys. - Identify risks involving account linking, duplicate
+identities and account recovery.
+
+**Validation checkpoint:** Demonstrate a customer login journey and a
+defined recovery or step-up path.
+
+**Evidence to collect:** Customer journey diagram, policy requirements
+and test scenarios.
+
+### Day 11 -- MFA integration
+
+**Learner should be able to:** - Explain factor enrollment, challenge,
+verification and recovery. - Distinguish PingID from PingOne MFA and
+identify the role of the PingOne platform. - Select an integration
+pattern supported by the available tenant and product release.
+
+**Validation checkpoint:** Complete an MFA challenge and demonstrate the
+configured failure or recovery behaviour.
+
+**Evidence to collect:** MFA sequence diagram, prerequisites checklist
+and test results. Use test accounts and approved test factors only.
+
+### Day 12 -- SCIM and JIT provisioning
+
+**Learner should be able to:** - Explain SCIM resources, schemas and
+lifecycle operations. - Distinguish provisioning initiated by a
+provisioning client from JIT creation triggered during authentication. -
+Explain how matching rules and immutable identifiers reduce duplicate
+accounts.
+
+**Validation checkpoint:** Demonstrate a user create/update/deactivate
+lifecycle using the selected SCIM target, and demonstrate or explain a
+JIT flow.
+
+**Troubleshooting drill:** Diagnose authentication failure to the SCIM
+endpoint, schema mismatch, duplicate user and incorrect matching
+attribute.
+
+**Evidence to collect:** SCIM request/response examples with credentials
+and personal data removed, plus a lifecycle sequence diagram.
+
+### Day 13 -- Configuration management and upgrades
+
+**Learner should be able to:** - Explain configuration export/import and
+environment promotion. - Identify environment-specific values and
+certificate dependencies. - Prepare a version-specific upgrade and
+rollback plan.
+
+**Validation checkpoint:** Produce a backup, configuration promotion
+plan and post-upgrade smoke-test checklist.
+
+**Evidence to collect:** Change record, dependency matrix, backup
+verification and rollback plan.
+
+**Important:** Do not perform an actual upgrade in a shared training
+environment unless the exact supported upgrade path, compatibility
+requirements and recovery plan have been confirmed.
+
+### Day 14 -- PingAccess integration
+
+**Learner should be able to:** - Explain the separate roles of
+PingFederate and PingAccess. - Configure the required OIDC trust and
+client settings. - Trace authentication, token validation and access
+enforcement.
+
+**Validation checkpoint:** Access a protected application through
+PingAccess after successful PingFederate authentication.
+
+**Troubleshooting drill:** Diagnose a client mismatch, callback
+mismatch, invalid token and incorrect identity mapping.
+
+**Evidence to collect:** End-to-end sequence diagram and protected
+application test results.
+
+### Day 15 -- PingOne services
+
+**Learner should be able to:** - Explain PingOne organization and
+environment concepts. - Identify the services available in the training
+tenant. - Distinguish platform administration from individual service
+configuration.
+
+**Validation checkpoint:** Locate application, user, policy and service
+administration areas available to the learner.
+
+**Evidence to collect:** Tenant/service inventory and a PingOne
+capability map.
+
+### Day 16 -- SSO using PingOne
+
+**Learner should be able to:** - Select SAML or OIDC for a sample
+application. - Configure the application trust settings and required
+claims. - Test login, logout and access assignment.
+
+**Validation checkpoint:** Complete an SSO flow for at least one
+application and document the protocol messages or token claims.
+
+**Evidence to collect:** Application onboarding worksheet, flow diagram
+and test report.
+
+### Day 17 -- DaVinci, RiskProtect and Authorize
+
+**Learner should be able to:** - Explain orchestration, risk evaluation
+and authorization as distinct capabilities. - Identify where a DaVinci
+flow can call a connector or decision step. - Explain how risk signals
+can influence an authentication journey. - Explain the inputs and
+outputs of an authorization decision.
+
+**Validation checkpoint:** Walk through a sample orchestration and
+identify where risk and authorization decisions belong.
+
+**Evidence to collect:** Flow diagram, decision table and service
+responsibility matrix.
+
+### Day 18 -- LDAP fundamentals
+
+**Learner should be able to:** - Read and construct DNs and LDAP
+filters. - Explain DIT, entries, attributes and object classes. -
+Perform common LDAP operations securely.
+
+**Validation checkpoint:** Search for a user and group using an LDAP
+client and explain the result.
+
+**Evidence to collect:** DIT diagram, LDAP command examples and filter
+worksheet.
+
+### Day 19 -- PingDirectory deployment
+
+**Learner should be able to:** - Explain deployment prerequisites and
+instance configuration. - Configure a base DN and administrative
+access. - Verify service health and secure LDAP connectivity.
+
+**Validation checkpoint:** The directory starts successfully and
+responds to an authenticated LDAP search.
+
+**Evidence to collect:** Deployment checklist, sanitized configuration
+summary and health-check output.
+
+### Day 20 -- PingData product family
+
+**Learner should be able to:** - Distinguish directory administration,
+proxying, synchronization and gateway use cases. - Explain the
+source/target relationship in a synchronization design. - Identify the
+role of PingDataConsole in supported environments.
+
+**Validation checkpoint:** Select the appropriate PingData component for
+three sample requirements and justify the choice.
+
+**Evidence to collect:** Product responsibility matrix and reference
+architecture sketches.
+
+### Day 21 -- Applications and virtual hosts
+
+**Learner should be able to:** - Explain the relationship between a
+PingAccess application, site, virtual host and protected resource. -
+Identify backend destination, hostname, port, TLS and path-matching
+requirements. - Trace a reverse-proxy request to the backend.
+
+**Validation checkpoint:** Produce a complete application onboarding
+worksheet for a sample web application.
+
+**Evidence to collect:** Application/site/virtual-host mapping and
+request-flow diagram.
+
+**Sequencing note:** This is a PingAccess topic in the original 30-day
+plan. Treat it as an early application-onboarding preview; revisit and
+implement it after the PingAccess architecture session on Day 25.
+
+### Day 22 -- User and group management
+
+**Learner should be able to:** - Create and modify users and groups. -
+Explain group membership models and search filters. - Apply
+least-privilege directory access controls.
+
+**Validation checkpoint:** Create test users, assign group membership
+and verify access using an authorized and unauthorized account.
+
+**Evidence to collect:** Sample LDIF, group membership results and ACI
+test notes.
+
+### Day 23 -- Directory replication
+
+**Learner should be able to:** - Explain replication topology and
+replication domains. - Validate changes across directory instances. -
+Identify common network, topology and initialization problems.
+
+**Validation checkpoint:** Make a change on one instance and verify it
+on the peer.
+
+**Evidence to collect:** Replication topology diagram, status output and
+troubleshooting record.
+
+### Day 24 -- Backup and recovery
+
+**Learner should be able to:** - Distinguish directory data backups from
+configuration backups. - Perform a supported backup and isolated restore
+exercise. - Validate restored data and service health.
+
+**Validation checkpoint:** Restore a test backup in an isolated lab and
+verify selected entries.
+
+**Evidence to collect:** Backup log, restore checklist and recovery
+validation report.
+
+### Day 25 -- PingAccess architecture and features
+
+**Learner should be able to:** - Explain administrative and runtime
+responsibilities. - Describe reverse-proxy request processing. - Explain
+how authentication context is used by access policies.
+
+**Validation checkpoint:** Trace a request from browser to PingAccess
+and backend application, including the authentication dependency.
+
+**Evidence to collect:** PingAccess architecture diagram and component
+glossary.
+
+### Day 26 -- Web application onboarding
+
+**Learner should be able to:** - Configure the destination, site,
+virtual host and protected resources. - Identify the DNS and TLS
+requirements. - Validate backend connectivity through PingAccess.
+
+**Validation checkpoint:** Access the sample application through the
+configured PingAccess endpoint.
+
+**Evidence to collect:** Onboarding configuration sheet and
+successful/failed request evidence.
+
+### Day 27 -- PingFederate integration
+
+**Learner should be able to:** - Configure and explain the required
+trust between PingFederate and PingAccess. - Validate OIDC client,
+redirect, issuer and key configuration. - Explain how identity
+information is made available to access policies.
+
+**Validation checkpoint:** Complete authentication through PingFederate
+and verify the resulting PingAccess session and identity context.
+
+**Evidence to collect:** Integration sequence diagram and redacted
+configuration summary.
+
+### Day 28 -- Application authorization
+
+**Learner should be able to:** - Distinguish authentication from
+authorization. - Configure resource-level access rules. - Use identity
+attributes or group information as policy inputs.
+
+**Validation checkpoint:** Demonstrate allow and deny outcomes for at
+least two user roles and two protected resources.
+
+**Evidence to collect:** Policy matrix, test-user matrix and access
+decision logs.
+
+### Day 29 -- API protection
+
+**Learner should be able to:** - Explain bearer-token handling and JWT
+validation. - Identify issuer, audience, expiry, signature and scope
+checks. - Apply resource-specific access requirements.
+
+**Validation checkpoint:** Demonstrate successful access with an
+appropriate token and rejection of an invalid, expired or insufficiently
+scoped token.
+
+**Evidence to collect:** API test collection, redacted token claims and
+access-policy results.
+
+### Day 30 -- Final assessment and demonstration
+
+**Learner should be able to:** - Present the architecture and explain
+each product's responsibility. - Demonstrate the authentication and
+authorization journey. - Troubleshoot a deliberately introduced
+integration failure. - Explain security controls and operational
+dependencies.
+
+**Final demonstration checklist:** - \[ \] User identity exists in the
+selected identity source. - \[ \] PingFederate authenticates the user or
+federates to the selected external IdP. - \[ \] MFA is invoked when
+required and available. - \[ \] SAML or OIDC application integration
+works. - \[ \] Token claims and validation settings are explained. - \[
+\] PingAccess protects the application. - \[ \] Role/resource
+authorization produces the expected allow/deny result. - \[ \] API
+protection is demonstrated where included in the lab. - \[ \] Logs and
+troubleshooting evidence are presented. - \[ \] Configuration and
+security documentation are submitted.
+
+## 4. Standard troubleshooting method
+
+Teach learners to troubleshoot from the outside inward:
+
+  -----------------------------------------------------------------------
+  Layer                   What to inspect         Common symptoms
+  ----------------------- ----------------------- -----------------------
+  Browser/application     Redirect URI, cookies,  Redirect loop, callback
+                          browser trace,          error, session issue
+                          application logs        
+
+  DNS/network             DNS resolution, ports,  Timeout, connection
+                          routes, firewall and    refused, wrong
+                          load balancer           destination
+
+  TLS/trust               Certificate chain,      TLS handshake or trust
+                          hostname, expiry,       failure
+                          truststore              
+
+  Federation protocol     SAML metadata, issuer,  Invalid assertion,
+                          audience, ACS, OIDC     invalid issuer,
+                          issuer and redirect     callback mismatch
+
+  Authentication          Adapter, policy tree,   Login failure,
+                          external IdP and MFA    unexpected policy
+                          result                  branch
+
+  Directory               Bind DN, base DN,       User not found, bind
+                          filter, schema, ACI and failure, access denied
+                          replication             
+
+  Token                   Signature, issuer,      Invalid or expired
+                          audience, expiry, scope token, insufficient
+                          and claims              scope
+
+  Access enforcement      PingAccess application, Unexpected allow or
+                          resource and policy     deny
+                          mapping                 
+
+  Provisioning            SCIM endpoint,          Failed create/update,
+                          authentication, schema  duplicate identity
+                          and matching rules      
+  -----------------------------------------------------------------------
+
+A good troubleshooting record should include the timestamp, environment,
+affected component, correlation/request ID where available, observed
+error, relevant redacted log excerpt, root cause, resolution and
+prevention.
+
+## 5. Security and operational guardrails
+
+-   Use separate development, test and production environments.
+-   Never commit passwords, API secrets, private keys, access tokens or
+    refresh tokens to source control.
+-   Use least-privilege administrative and service accounts.
+-   Protect administrative interfaces and directory ports with network
+    controls.
+-   Use TLS and validate certificate chains and hostnames.
+-   Keep signing and encryption keys protected and plan certificate
+    rotation.
+-   Validate token issuer, audience, signature, expiry and required
+    scopes/claims.
+-   Do not log credentials, full tokens or sensitive personal
+    information.
+-   Use synthetic identities and test data.
+-   Record product versions, plugin versions and compatibility
+    assumptions.
+-   Confirm supported features and deployment patterns against the
+    documentation for the exact release and subscription.
+
+## 6. Suggested learner evaluation rubric
+
+  -----------------------------------------------------------------------
+  Skill area                          What the instructor evaluates
+  ----------------------------------- -----------------------------------
+  Conceptual understanding            Correct explanation of IAM roles,
+                                      protocols and product boundaries
+
+  Configuration accuracy              Correct settings, endpoints,
+                                      mappings, certificates and policies
+
+  Protocol analysis                   Ability to inspect SAML messages,
+                                      OAuth redirects and JWT claims
+
+  Troubleshooting                     Ability to isolate a fault using
+                                      logs and protocol evidence
+
+  Security                            Least privilege, safe secret
+                                      handling and correct token
+                                      validation
+
+  Documentation                       Clear architecture, configuration
+                                      notes and reproducible test cases
+
+  Demonstration                       Ability to complete and explain an
+                                      end-to-end use case
+  -----------------------------------------------------------------------
+
+Suggested grading scale: - **90--100%:** Strong implementation and
+independent troubleshooting. - **80--89%:** Correct implementation with
+limited guidance. - **70--79%:** Core concepts and labs completed; some
+troubleshooting support needed. - **Below 70%:** Revisit foundational
+concepts and repeat the relevant labs.
+
+## 7. Instructor preparation checklist
+
+Before each cohort: - \[ \] Confirm Ping product versions and
+compatibility. - \[ \] Confirm access to product installers, images or
+approved lab environments. - \[ \] Confirm PingOne tenant services and
+entitlements. - \[ \] Prepare synthetic users, groups, applications and
+test certificates. - \[ \] Verify DNS, ports, TLS and network access. -
+\[ \] Prepare a working baseline configuration and a reset procedure. -
+\[ \] Prepare one intentional failure per major lab. - \[ \] Prepare
+redacted sample logs, SAML traces and JWTs. - \[ \] Confirm that
+learners have individual lab credentials. - \[ \] Prepare a final
+project acceptance checklist.
+
+## 8. Official documentation and release references
+
+Use the documentation matching the exact product release and licensed
+services in the lab:
+
+-   [Ping Identity Documentation](https://docs.pingidentity.com/)
+-   [Ping Identity Support](https://support.pingidentity.com/)
+-   [Ping Identity Developer
+    Resources](https://developer.pingidentity.com/)
+
+Do not assume that a feature, connector, adapter, deployment method or
+integration is available in every release or subscription. Confirm
+support before building a course exercise around it.
+
+------------------------------------------------------------------------
+
+**Course completion standard:** A learner completes the program when
+they can explain the architecture, perform the assigned practical tasks,
+validate both successful and unsuccessful access paths, troubleshoot a
+representative failure, and present the final integrated IAM project.
