@@ -20,10 +20,15 @@ application developers and technical consultants
   Module         Days Focus
   ---------- -------- ------------------------------------------------
   Module 1       1--3 Ping Identity and PingFederate foundations
+  
   Module 2      4--14 PingFederate implementation and administration
+  
   Module 3     15--17 PingOne services and orchestration
+  
   Module 4     18--24 LDAP and PingDirectory
+  
   Module 5     25--29 PingAccess and application/API protection
+  
   Module 6         30 Final assessment and demonstration
 
 ------------------------------------------------------------------------
